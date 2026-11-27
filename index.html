@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعتي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0F5257">
+<style>
+:root{--bg:#EAF6F4;--card:#fff;--ink:#1F2A33;--teal:#0F5257;--sun:#F5B83D;--coral:#EF6F5E;--ok:#2E9E6B;--mute:#5C6B73;--line:#CFE4E0}
+@media(prefers-color-scheme:dark){:root{--bg:#0E2A2C;--card:#16393C;--ink:#EAF6F4;--teal:#7FD6CF;--mute:#9FBCB9;--line:#2A5559}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;font-size:18px;line-height:1.7;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:10px}
+header h1{margin:0;font-size:26px;color:var(--teal)}
+.stars{background:var(--sun);color:#3a2a00;border-radius:999px;padding:2px 14px;font-weight:700}
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;border-radius:16px;padding:12px 18px;background:var(--teal);color:#fff;font-weight:700;min-height:48px}
+@media(prefers-color-scheme:dark){button{color:#06201f}}
+button.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+button.ok{background:var(--ok);color:#fff}button.no{background:var(--coral);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;gap:12px}
+.deck{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;text-align:right;color:var(--ink);width:100%}
+.deck .em{font-size:36px}.deck small{display:block;color:var(--mute);font-weight:400}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.back{background:none;color:var(--teal);padding:6px 0;min-height:0}
+.flip{perspective:900px;margin:18px 0}
+.face{background:var(--card);border:3px solid var(--teal);border-radius:28px;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:30px;font-weight:700;cursor:pointer;transition:transform .35s}
+.face.back-side{border-color:var(--sun);background:#FFF4D6;color:#3a2a00}
+.face.turn{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.opt{width:100%;background:var(--card);color:var(--ink);border:3px solid var(--line);margin-top:10px;text-align:center;font-size:22px}
+.opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--coral);color:#fff;border-color:var(--coral)}
+.q{font-size:28px;font-weight:700;text-align:center;margin:18px 0}
+input,textarea{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);margin:6px 0}
+.item{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px;margin-top:8px}
+.item div{flex:1}.item button{min-height:40px;padding:6px 12px}
+.big{text-align:center;font-size:56px}.center{text-align:center}.mute{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><h1 id="t">مراجعتي</h1><span class="stars" id="st">⭐ 0</span></header>
+<main id="app"></main>
+<script>
+const KEY='muraja3a-v1';
+const seed=()=>({stars:0,decks:[
+{id:'d1',name:'جدول الضرب',emoji:'✖️',cards:[[ '2 × 3','6'],['4 × 5','20'],['6 × 7','42'],['8 × 3','24'],['9 × 9','81'],['7 × 8','56']].map(c=>({q:c[0],a:c[1],box:0}))},
+{id:'d2',name:'الحروف العربية',emoji:'🔤',cards:[['حرف يشبه الهلال ويبدأ به «نور»','ن'],['أول حرف في «أسد»','أ'],['حرف نقطتان فوق في «تفاح»','ت'],['أول حرف في «بطة»','ب']].map(c=>({q:c[0],a:c[1],box:0}))},
+{id:'d3',name:'عواصم عربية',emoji:'🌍',cards:[['عاصمة المغرب','الرباط'],['عاصمة مصر','القاهرة'],['عاصمة السعودية','الرياض'],['عاصمة الأردن','عمّان']].map(c=>({q:c[0],a:c[1],box:0}))}]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.decks)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const star=()=>document.getElementById('st').textContent='⭐ '+S.stars;
+let deck=null,q=[],cur=0,done=0,turned=false,total=0,score=0;
+const D=()=>S.decks.find(d=>d.id===deck);
+
+function home(){deck=null;star();
+$.innerHTML=`<div class="grid">${S.decks.map(d=>`<button class="deck" data-o="${d.id}"><span class="em">${d.emoji}</span><span><b>${esc(d.name)}</b><small>${d.cards.length} بطاقة</small></span></button>`).join('')}
+<button class="alt" id="nd">＋ مجموعة جديدة</button></div>`;
+$.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{deck=b.dataset.o;menu()});
+document.getElementById('nd').onclick=()=>{const n=prompt('اسم المجموعة؟');if(n&&n.trim()){S.decks.push({id:'d'+Date.now(),name:n.trim(),emoji:'📘',cards:[]});save();home()}}}
+
+function menu(){const d=D();
+$.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h2>${d.emoji} ${esc(d.name)}</h2>
+<div class="row"><button id="rv" ${d.cards.length?'':'disabled'}>🃏 بطاقات المراجعة</button><button id="qz" ${d.cards.length>1?'':'disabled'}>🎯 اختبار قصير</button></div>
+<h3>البطاقات</h3>
+<input id="nq" placeholder="السؤال"><input id="na" placeholder="الجواب"><button id="ad" style="width:100%">أضف البطاقة</button>
+${d.cards.length?'':'<p class="mute center">لا توجد بطاقات بعد. أضف أول سؤال.</p>'}
+${d.cards.map((c,i)=>`<div class="item"><div>${esc(c.q)}<br><span class="mute">${esc(c.a)}</span></div><button class="alt" data-x="${i}" aria-label="حذف">🗑</button></div>`).join('')}
+<p class="center"><button class="alt" id="dd">حذف المجموعة</button></p>`;
+document.getElementById('bk').onclick=home;
+document.getElementById('rv').onclick=review;document.getElementById('qz').onclick=quiz;
+document.getElementById('ad').onclick=()=>{const a=nq.value.trim(),b=na.value.trim();if(a&&b){d.cards.push({q:a,a:b,box:0});save();menu()}else nq.focus()};
+$.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{d.cards.splice(+b.dataset.x,1);save();menu()});
+document.getElementById('dd').onclick=()=>{if(confirm('حذف هذه المجموعة وكل بطاقاتها؟')){S.decks=S.decks.filter(x=>x!==d);save();home()}}}
+
+function review(){const d=D();q=shuf(d.cards).sort((a,b)=>a.box-b.box);total=q.length;done=0;turned=false;card()}
+function card(){const d=D();
+if(!q.length){$.innerHTML=`<div class="big">🎉</div><h2 class="center">أحسنت! أنهيت المراجعة</h2><div class="row"><button id="ag">راجع مرة أخرى</button><button class="alt" id="bk">رجوع</button></div>`;ag.onclick=review;bk.onclick=menu;return}
+const c=q[0];
+$.innerHTML=`<button class="back" id="bk">‹ رجوع</button><div class="bar"><i style="width:${done/total*100}%"></i></div>
+<div class="flip"><div class="face ${turned?'back-side':''}" id="f" role="button" tabindex="0">${esc(turned?c.a:c.q)}</div></div>
+${turned?`<div class="row"><button class="no" id="n">ما زلت أتعلمها</button><button class="ok" id="y">عرفتها ✓</button></div>`:`<button id="sh" style="width:100%">أظهر الجواب</button>`}`;
+bk.onclick=menu;
+const flip=()=>{turned=true;card()};
+if(!turned){f.onclick=flip;sh.onclick=flip;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')flip()}}
+else{y.onclick=()=>{c.box=Math.min(3,c.box+1);S.stars++;save();star();q.shift();done++;turned=false;card()};
+n.onclick=()=>{c.box=0;save();q.push(q.shift());turned=false;card()}}}
+
+function quiz(){const d=D();q=shuf(d.cards).slice(0,8);total=q.length;cur=0;score=0;qn()}
+function qn(){const d=D();
+if(cur>=total){$.innerHTML=`<div class="big">${score===total?'🏆':'👏'}</div><h2 class="center">نتيجتك ${score} من ${total}</h2><div class="row"><button id="ag">اختبار جديد</button><button class="alt" id="bk">رجوع</button></div>`;ag.onclick=quiz;bk.onclick=menu;return}
+const c=q[cur];
+const wr=shuf([...new Set(d.cards.filter(x=>x.a!==c.a).map(x=>x.a))]).slice(0,3);
+const opts=shuf([c.a,...wr]);
+$.innerHTML=`<button class="back" id="bk">‹ رجوع</button><div class="bar"><i style="width:${cur/total*100}%"></i></div><div class="q">${esc(c.q)}</div>${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}`;
+bk.onclick=menu;let lock=false;
+$.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{if(lock)return;lock=true;
+const right=opts[i]===c.a;b.classList.add(right?'good':'bad');
+if(!right)$.querySelectorAll('.opt').forEach((x,j)=>{if(opts[j]===c.a)x.classList.add('good')});
+if(right){score++;S.stars++;save();star()}
+setTimeout(()=>{cur++;qn()},right?700:1400)})}
+
+home();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
