@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعتي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0F5257">
+<style>
+:root{--bg:#EAF6F4;--card:#fff;--ink:#1F2A33;--teal:#0F5257;--sun:#F5B83D;--coral:#EF6F5E;--ok:#2E9E6B;--mute:#5C6B73;--line:#CFE4E0;--glow:#FFF4D6}
+@media(prefers-color-scheme:dark){:root{--bg:#0E2A2C;--card:#16393C;--ink:#EAF6F4;--teal:#7FD6CF;--mute:#9FBCB9;--line:#2A5559;--glow:#3b3416}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:18px;line-height:1.7;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px}
+header h1{margin:0;font-size:24px;color:var(--teal)}
+.stars{background:var(--sun);color:#3a2a00;border-radius:999px;padding:2px 14px;font-weight:700}
+main{max-width:600px;margin:0 auto;padding:0 16px 40px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;border-radius:16px;padding:12px 16px;background:var(--teal);color:#fff;font-weight:700;min-height:48px}
+@media(prefers-color-scheme:dark){button{color:#06201f}}
+button.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+button.ok{background:var(--ok);color:#fff}button.no{background:var(--coral);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;gap:10px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.tile{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px;text-align:right;color:var(--ink);width:100%;font-weight:700}
+.tile .em{font-size:34px}.tile small{display:block;color:var(--mute);font-weight:400;font-size:15px}
+.back{background:none;color:var(--teal);padding:4px 0;min-height:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:10px 0}
+.life{background:var(--glow);border-color:var(--sun)}
+.fr{text-align:start}
+.q{font-size:22px;font-weight:700;margin:12px 0}
+.opt{width:100%;background:var(--card);color:var(--ink);border:3px solid var(--line);margin-top:8px;text-align:start;font-weight:600}
+.opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--coral);color:#fff;border-color:var(--coral)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.ch{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;margin:8px 0;font-size:16px}
+.ch .t{height:16px;background:var(--line);border-radius:9px;overflow:hidden}.ch .t i{display:block;height:100%}
+input,textarea,select{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);margin:6px 0}
+label{font-weight:700;font-size:16px}h3{margin:18px 0 4px}
+.big{text-align:center;font-size:54px}.c{text-align:center}.mute{color:var(--mute)}
+.badge{display:inline-block;background:var(--glow);border:2px solid var(--sun);border-radius:14px;padding:2px 10px;margin:3px}
+.av{font-size:34px}
+</style>
+</head>
+<body>
+<header><h1>مراجعتي</h1><span class="stars" id="st"></span></header>
+<main id="app"></main>
+<script>
+/* ===== المحتوى: حزمة الدروس (يمكن استيراد حزم أخرى من وضع الولي) ===== */
+const SK={vocab:'المصطلحات',proto:'البروتوكول التجريبي',interp:'تأويل النتائج',raison:'الاستدلال'};
+const BASE=[
+{id:'svt',name:'علوم الحياة والأرض',fr:'SVT',emoji:'🧬',lessons:[{id:'amidon',title:"La digestion de l'amidon (هضم النشا)",
+summary:[
+"L'amidon (النشا) est une macromolécule (جزيء ضخم) formée de 200 à 300 molécules de glucose (الغلوكوز). C'est le sucre principal des aliments d'origine végétale (الأغذية النباتية).",
+"Dans la bouche, la salive (اللعاب) contient l'amylase salivaire (أميلاز اللعاب), une enzyme (إنزيم) : une protéine (بروتين) fabriquée par l'organisme qui accélère les réactions biochimiques.",
+"Expérience in vitro (في الأنبوب) : tube A témoin (أنبوب شاهد) = empois d'amidon (صمغ النشا) seul ; tube B = empois d'amidon + salive fraîche. Les deux tubes sont placés au bain-marie (حمّام مائي) à 37 °C.",
+"Résultat : en A rien ne change. En B l'eau iodée (ماء اليود) ne donne plus de couleur bleu-violette : l'amidon a disparu. La liqueur de Fehling (محلول فيلينغ) donne un précipité rouge brique : un sucre réducteur (سكر مُختزِل) est apparu.",
+"Conclusion : l'amylase salivaire simplifie l'amidon en maltose (المالتوز), puis la maltase le transforme en glucose, la molécule finale (simplification moléculaire : تبسيط جزيئي)."],
+vocab:[["enzyme","إنزيم"],["amidon","النشا"],["empois d'amidon","صمغ النشا"],["tube témoin","أنبوب شاهد"],["bain-marie","حمّام مائي"],["eau iodée","ماء اليود (كاشف النشا)"],["liqueur de Fehling","محلول فيلينغ (كاشف السكر المختزل)"],["sucre réducteur","سكر مُختزِل"],["précipité","راسب"],["amylase salivaire","أميلاز اللعاب"],["maltose","المالتوز (سكر ثنائي)"],["glucose","الغلوكوز"],["dialyseur","جهاز الديلزة (فصل الجزيئات حسب حجمها)"],["macromolécule","جزيء ضخم"]],
+q:[
+{q:"Que contient le tube A (الشاهد) ?",o:["Empois d'amidon seul","Empois d'amidon + salive","Salive seule","Eau iodée seule"],a:0,s:'proto',w:"Le témoin ne reçoit pas la salive : il sert de référence pour comparer."},
+{q:"À quelle température place-t-on les tubes au bain-marie ?",o:["20 °C","37 °C","60 °C","100 °C"],a:1,s:'proto',w:"37 °C est la température du corps humain, là où agit la salive."},
+{q:"L'eau iodée devient bleu-violette en présence de :",o:["glucose","amidon","maltose","salive"],a:1,s:'interp',w:"L'eau iodée est le réactif (كاشف) de l'amidon."},
+{q:"Un précipité rouge brique avec la liqueur de Fehling indique :",o:["de l'amidon","un sucre réducteur","une protéine","de l'eau"],a:1,s:'interp',w:"Fehling + chauffage : rouge brique = sucre réducteur présent."},
+{q:"Dans le tube B, après 15 min, l'eau iodée reste jaune. Cela signifie que :",o:["l'amidon a disparu","l'amidon a augmenté","la salive a disparu","rien n'a changé"],a:0,s:'interp',w:"Plus de bleu-violet = plus d'amidon."},
+{q:"Une enzyme (إنزيم) est :",o:["un sucre","une protéine qui accélère une réaction","un sel minéral","un organe"],a:1,s:'vocab',w:"Enzyme : protéine fabriquée par l'organisme, elle accélère les réactions biochimiques."},
+{q:"Pourquoi le tube A est-il indispensable ?",o:["Pour avoir plus de liquide","Pour prouver que le changement vient de la salive","Pour chauffer le tube B","Pour remplacer l'eau iodée"],a:1,s:'raison',w:"Sans témoin, on ne peut pas attribuer la transformation à la salive."},
+{q:"Quel est le produit final de la simplification de l'amidon ?",o:["maltose","glucose","saccharose","lactose"],a:1,s:'vocab',w:"Amidon → maltose (amylase) → glucose (maltase)."}],
+ex:{t:"Dans un tube C on met de l'empois d'amidon + salive bouillie (مغلية), puis on le place à 37 °C pendant 15 min. L'eau iodée donne une couleur bleu-violette. Que peut-on conclure sur l'enzyme ? (فسّر النتيجة)",
+sol:["Le test à l'eau iodée reste positif : l'amidon n'a pas disparu.","La salive bouillie n'a pas transformé l'amidon.","Donc la chaleur élevée a détruit l'enzyme (l'amylase).","Conclusion : une enzyme est fragile, elle agit seulement dans de bonnes conditions (température adaptée)."]},
+life:{t:"💡 في حياتك اليومية",x:["جرّب اليوم: امضغ قطعة خبز أو حبة أرز دقيقتين دون أن تبلعها. ستلاحظ أن طعمها صار حلواً! هذا أميلاز اللعاب (l'amylase salivaire) يحوّل النشا إلى سكر داخل فمك، أي نفس ما رأيته في الأنبوب B.","لهذا يُنصح بمضغ الطعام جيداً: هضم أفضل وطاقة تصل أسرع إلى دماغك وعضلاتك.","الإنزيمات تعمل حولنا: في مسحوق الغسيل الذي يزيل البقع، وفي العجين الذي يختمر، وفي الحليب الخالي من اللاكتوز، وفي الأدوية.","الفكرة الكبرى: العالِم يسأل، يجرّب، يقارن بشاهد، ثم يستنتج. هذه طريقة تفكير تنفعك في أي مجال، لا في الامتحان فقط."],
+ch:"🎯 تحدّي اليوم: اشرح لأحد أفراد أسرتك لماذا يصير الخبز حلواً عند المضغ، وبيّن له دور الأنبوب الشاهد."}}]},
+{id:'math',name:'الرياضيات',fr:'Maths',emoji:'📐',lessons:[]},
+{id:'phys',name:'الفيزياء',fr:'Physique-Chimie',emoji:'⚡',lessons:[]},
+{id:'fr',name:'اللغة الفرنسية',fr:'Français',emoji:'📖',lessons:[]},
+{id:'en',name:'Communication in English',fr:'English',emoji:'💬',lessons:[]}];
+const BADGES={first:['🔬','أول امتحان'],p80:['🎯','80% فأكثر'],perfect:['🏆','علامة كاملة'],insp:['💡','قارئ بُعد الحياة'],five:['🔥','5 امتحانات'],ex:['✏️','حلّ تمريناً']};
+
+/* ===== الحالة ===== */
+const KEY='muraja3a-v2';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.students)S={students:[],pin:'',packs:[]};
+S.levels=S.levels||[];S.hw=S.hw||[];S.mine=S.mine||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const vis=l=>!l.lv||!U()||l.lv===U().lv;
+const fixL=p=>(p.lessons||[]).map(l=>({...l,lv:l.lv||p.lv}));
+const subs=()=>BASE.map(b=>{const x=S.packs.filter(p=>p.id===b.id).flatMap(fixL);return{...b,lessons:[...b.lessons,...x,...S.mine.filter(m=>m.sid===b.id)].filter(vis)}}).concat(S.packs.filter(p=>!BASE.some(b=>b.id===p.id)).map(p=>({...p,lessons:fixL(p).filter(vis)})));
+const $=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let inq=0,inPar=0,pushed=0;function pp(){if(!pushed){history.pushState({a:1},'');pushed=1}}
+let me=null,sub=null,les=null,Q=[],qi=0,sc=0,mode='',opts=[],lock=0;
+const U=()=>S.students.find(x=>x.id===me);
+const LS=()=>subs().flatMap(s=>s.lessons.map(l=>({...l,sid:s.id})));
+const L=()=>LS().find(l=>l.id===les);
+const R=h=>{pp();$.innerHTML=h;document.getElementById('st').textContent=U()?'⭐ '+U().stars:'';window.scrollTo(0,0)};
+const aw=k=>{const u=U();if(!u.b.includes(k)){u.b.push(k);return true}return false};
+const rec=(k,ok)=>{const u=U();u.sk[k]=u.sk[k]||{o:0,t:0};u.sk[k].t++;if(ok)u.sk[k].o++};
+const pct=(u,k)=>u.sk[k]&&u.sk[k].t?Math.round(u.sk[k].o/u.sk[k].t*100):null;
+const chart=u=>Object.keys(SK).map(k=>{const p=pct(u,k);return`<div class="ch"><span>${SK[k]}</span><span class="t"><i style="width:${p||0}%;background:${p==null?'transparent':p>=70?'var(--ok)':p>=50?'var(--sun)':'var(--coral)'}"></i></span><b>${p==null?'—':p+'%'}</b></div>`}).join('');
+const weak=u=>Object.keys(SK).filter(k=>pct(u,k)!=null&&pct(u,k)<60).sort((a,b)=>pct(u,a)-pct(u,b));
+const mk=u=>({id:'s'+Date.now()+Math.random().toString(36).slice(2,5),name:u.name,av:u.av,pin:u.pin||'',stars:0,lv:u.lv||'',res:null,b:[],sk:{},h:[]});
+
+/* ===== الشاشات ===== */
+const A={};
+$.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v)};
+function who(){me=null;inPar=0;inq=0;R(`<div class="c"><div class="big">🌟</div><h2>من سيراجع الآن؟</h2></div><div class="grid">${S.students.map(u=>`<button class="tile" data-a="pick" data-v="${u.id}"><span class="av">${u.av}</span><span>${esc(u.name)}<small>⭐ ${u.stars}</small></span></button>`).join('')}
+${S.students.length?'':'<button class="alt" data-a="addst">＋ إضافة تلميذ</button>'}<button class="alt" data-a="par">👨‍👩‍👧 وضع الولي</button></div>`)}
+A.addst=()=>{const u=mk({name:'تلميذ جديد',av:AV[S.students.length%8],pin:''});S.students.push(u);save();A.est(u.id)};
+A.pick=id=>{const u=S.students.find(x=>x.id===id);if(u.pin&&prompt('الرمز السري؟')!==u.pin){alert('الرمز غير صحيح');return}me=id;home()};
+function home(){const u=U();R(`<h2>${u.av} مرحباً ${esc(u.name)}</h2><div class="grid">${subs().map(s=>`<button class="tile" data-a="sub" data-v="${s.id}"><span class="em">${s.emoji}</span><span>${s.name}<small>${s.fr} · ${s.lessons.length?s.lessons.length+' درس':'قريباً'}</small></span></button>`).join('')}
+<button class="tile" data-a="hw"><span class="em">📓</span><span>دفتر الواجبات<small>${S.hw.filter(h=>(!h.lv||h.lv===u.lv)&&!h.done[u.id]).length} واجب ينتظرك</small></span></button>
+<button class="tile" data-a="prof"><span class="em">📊</span><span>تقدّمي وجوائزي<small>نقاط القوة والضعف</small></span></button>
+<button class="alt" data-a="who">تبديل التلميذ</button></div>`)}
+A.who=who;A.home=home;
+A.sub=id=>{sub=id;const s=subs().find(x=>x.id===id);R(`<button class="back" data-a="home">‹ رجوع</button><h2>${s.emoji} ${s.name}</h2>${s.lessons.length?`<div class="grid">${s.lessons.map(l=>`<button class="tile fr" dir="auto" data-a="les" data-v="${l.id}"><span>${esc(l.title)}</span></button>`).join('')}</div>`:`<div class="card c">لا توجد دروس بعد. أرسل صفحات الدرس إلى Claude ليحوّلها إلى حزمة، ثم استوردها من وضع الولي.</div>`}`)};
+A.les=id=>{les=id;const l=L();R(`<button class="back" data-a="sub" data-v="${sub}">‹ الدروس</button><h2 class="fr" dir="auto">${esc(l.title)}</h2><div class="grid">${U().res&&U().res.les===id?'<button class="tile" data-a="resume"><span class="em">▶️</span><span>استئناف الاختبار<small>أكمل من حيث توقفت</small></span></button>':''}
+<button class="tile" data-a="sum"><span class="em">📖</span><span>الملخص<small>Résumé</small></span></button>
+<button class="tile" data-a="voc"><span class="em">🗂️</span><span>المصطلحات<small>Vocabulaire</small></span></button>
+<button class="tile" data-a="life"><span class="em">💡</span><span>في حياتك اليومية<small>لماذا أتعلم هذا؟</small></span></button>
+<button class="tile" data-a="ex"><span class="em">✏️</span><span>تمرين بحلّ<small>Exercice</small></span></button>
+<button class="tile" data-a="train"><span class="em">🎯</span><span>تدريب على الأسئلة<small>مع التصحيح الفوري</small></span></button>
+<button class="tile" data-a="exam"><span class="em">📝</span><span>امتحان وتنقيط<small>على 20</small></span></button></div>`)};
+const bk=`<button class="back" data-a="les" data-v="LID">‹ رجوع</button>`;
+const B=()=>bk.replace('LID',les);
+A.sum=()=>R(B()+`<h2>📖 الملخص</h2>${L().summary.map(p=>`<div class="card fr" dir="auto">${esc(p)}</div>`).join('')}`);
+A.voc=()=>R(B()+`<h2>🗂️ المصطلحات</h2>${L().vocab.map(v=>`<div class="card"><b class="fr" dir="auto">${esc(v[0])}</b> <span class="mute">(${esc(v[1])})</span></div>`).join('')}`);
+A.life=()=>{const l=L().life,u=U();const n=aw('insp');if(n)u.stars+=2;save();R(B()+`<h2>${l.t}</h2>${l.x.map(p=>`<div class="card life">${esc(p)}</div>`).join('')}<div class="card"><b>${esc(l.ch)}</b></div>${n?'<p class="c">🏅 جائزة جديدة: قارئ بُعد الحياة (+2 ⭐)</p>':''}`)};
+A.ex=()=>{const e=L().ex;R(B()+`<h2>✏️ تمرين</h2><div class="card fr" dir="auto">${esc(e.t)}</div><textarea id="ans" rows="4" placeholder="اكتب جوابك هنا..."></textarea><button data-a="sol" style="width:100%">أظهر الحل</button><div id="sl"></div>`)};
+A.sol=()=>{sl.innerHTML=`<div class="card life fr" dir="auto"><b>Solution (الحل) :</b><br>${L().ex.sol.map((s,i)=>`${i+1}. ${esc(s)}`).join('<br>')}</div><p class="c">هل كان جوابك قريباً من الحل؟</p><div class="row"><button class="ok" data-a="exok" data-v="1">نعم ✓</button><button class="no" data-a="exok" data-v="0">ليس بعد</button></div>`};
+A.exok=v=>{const u=U();rec('raison',v==='1');if(v==='1')u.stars+=3;aw('ex');save();R(B()+`<div class="big">${v==='1'?'👏':'💪'}</div><h3 class="c">${v==='1'?'أحسنت! +3 ⭐':'لا بأس، أعد قراءة الملخص وحاول مرة أخرى'}</h3>`)};
+
+function start(m,pool){mode=m;Q=shuf(pool).slice(0,8);qi=0;sc=0;if(!Q.length){R(B()+'<p class="c">لا توجد أسئلة.</p>');return}ask()}
+A.train=()=>start('train',L().q);A.exam=()=>start('exam',L().q);
+A.rem=k=>{les=les||(LS()[0]||{}).id;start('train',LS().flatMap(l=>l.q).filter(q=>q.s===k))};
+function ask(){if(qi>=Q.length)return fin();const q=Q[qi];lock=0;opts=shuf(q.o.map((t,i)=>({t,ok:i===q.a})));
+inq=1;R(`<button class="back" data-a="qx">✕ خروج (يُحفظ تقدّمك)</button><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p class="mute c">${mode==='exam'?'امتحان':'تدريب'} · ${qi+1}/${Q.length} · ${SK[q.s]}</p><div class="q fr" dir="auto">${esc(q.q)}</div>${opts.map((o,i)=>`<button class="opt fr" dir="auto" data-a="ans" data-v="${i}">${esc(o.t)}</button>`).join('')}<div id="fb"></div>`)}
+A.ans=i=>{if(lock)return;lock=1;i=+i;const q=Q[qi],ok=opts[i].ok,u=U();rec(q.s,ok);if(ok){sc++;u.stars++}save();
+const bs=$.querySelectorAll('.opt');bs.forEach((b,j)=>{if(opts[j].ok)b.classList.add('good')});if(!ok)bs[i].classList.add('bad');
+document.getElementById('st').textContent='⭐ '+u.stars;
+fb.innerHTML=`<div class="card life fr" dir="auto">${ok?'✓ Bravo ! ':'✗ '}${esc(q.w)}</div><button data-a="nx" style="width:100%">التالي</button>`};
+A.nx=()=>{qi++;ask()};
+function fin(){inq=0;const u=U(),n=Q.length,g=Math.round(sc/n*200)/10;let nb=[];u.res=null;
+if(mode==='exam'){u.h.push({l:les,g,d:new Date().toLocaleDateString('ar')});if(aw('first'))nb.push('first');if(g>=16&&aw('p80'))nb.push('p80');if(sc===n&&aw('perfect'))nb.push('perfect');if(u.h.length>=5&&aw('five'))nb.push('five');u.stars+=Math.round(g/4)}
+save();const w=weak(u);
+R(`<div class="big">${g>=16?'🏆':g>=10?'👏':'💪'}</div><h2 class="c">${mode==='exam'?`علامتك ${g} / 20`:`أجبت عن ${sc} من ${n}`}</h2>
+${nb.map(k=>`<p class="c badge">${BADGES[k][0]} جائزة جديدة: ${BADGES[k][1]}</p>`).join('')}
+<div class="card"><b>نقاط القوة والضعف</b>${chart(u)}</div>
+${w.length?`<div class="card life">للتحسّن ركّز على: <b>${SK[w[0]]}</b><br><button data-a="rem" data-v="${w[0]}" style="margin-top:8px;width:100%">تمرين علاجي</button></div>`:''}
+<div class="row"><button data-a="${mode}">أعد المحاولة</button><button class="alt" data-a="les" data-v="${les}">رجوع للدرس</button></div>`)}
+A.prof=()=>{const u=U(),w=weak(u);R(`<button class="back" data-a="home">‹ رجوع</button><h2>${u.av} ${esc(u.name)} · ⭐ ${u.stars}</h2>
+<div class="card"><b>جوائزي</b><br>${u.b.length?u.b.map(k=>`<span class="badge">${BADGES[k][0]} ${BADGES[k][1]}</span>`).join(''):'<span class="mute">أنجز امتحاناً لتربح أول جائزة</span>'}</div>
+<div class="card"><b>نقاط القوة والضعف</b>${chart(u)}</div>
+${w.length?`<div class="card life">أولوية المراجعة: <b>${SK[w[0]]}</b><br><button data-a="rem" data-v="${w[0]}" style="margin-top:8px;width:100%">تمرين علاجي</button></div>`:''}
+<div class="card"><b>آخر الامتحانات</b>${u.h.slice(-5).reverse().map(x=>`<div class="ch" style="grid-template-columns:1fr auto"><span>${x.d}</span><b>${x.g}/20</b></div>`).join('')||'<br><span class="mute">لا توجد امتحانات بعد</span>'}</div>`)};
+
+/* ===== الاختبار: خروج واستئناف ===== */
+A.qx=()=>{if(!confirm('الخروج من الاختبار؟ سيُحفظ تقدّمك لتكمله لاحقاً.'))return;U().res={les,mode,Q,qi,sc};inq=0;save();A.les(les)};
+A.resume=()=>{const r=U().res;les=r.les;mode=r.mode;Q=r.Q;qi=r.qi;sc=r.sc;ask()};
+/* ===== دفتر الواجبات (التلميذ) ===== */
+const subE=id=>{const x=BASE.find(b=>b.id===id);return x?x.emoji:''};
+A.hw=()=>{const u=U(),td=new Date().toISOString().slice(0,10);const l=S.hw.filter(h=>!h.lv||h.lv===u.lv).sort((a,b)=>(!!a.done[u.id]-!!b.done[u.id])||(a.due||'9').localeCompare(b.due||'9'));
+R(`<button class="back" data-a="home">‹ رجوع</button><h2>📓 دفتر الواجبات</h2>${l.map(h=>{const d=h.done[u.id],late=!d&&h.due&&h.due<td;return`<div class="card"><b>${subE(h.sid)} ${esc(h.t)}</b><br><span ${late?'style="color:var(--coral)"':'class="mute"'}>${h.due?'التسليم: '+h.due+(late?' · متأخر':''):'بدون موعد'}</span><br><button class="${d?'alt':'ok'}" data-a="hwd" data-v="${h.id}" style="margin-top:8px">${d?'✓ أُنجز (إلغاء)':'أنجزته ✓'}</button></div>`}).join('')||'<p class="c mute">لا توجد واجبات 🎉</p>'}`)};
+A.hwd=id=>{const u=U(),h=S.hw.find(x=>x.id===id);h.r=h.r||{};if(h.done[u.id])delete h.done[u.id];else{h.done[u.id]=1;if(!h.r[u.id]){h.r[u.id]=1;u.stars+=2}}save();A.hw()};
+/* ===== وضع الولي ===== */
+const AV=['🦊','🐼','🦁','🐯','🐬','🦉','🐸','🦄'];
+const g=i=>document.getElementById(i);
+const lvn=i=>{const l=S.levels.find(x=>x.id===i);return l?l.name:'بدون مستوى'};
+const lvSel=(i,all)=>`<select id="${i}"><option value="">${all?'كل المستويات':'بدون مستوى'}</option>${S.levels.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>`;
+const sbSel=i=>`<select id="${i}">${BASE.map(b=>`<option value="${b.id}">${b.emoji} ${b.name}</option>`).join('')}</select>`;
+const SKC={v:'vocab',p:'proto',i:'interp',r:'raison'},SKR={vocab:'v',proto:'p',interp:'i',raison:'r'};
+A.par=()=>{if(!S.pin){const p=prompt('اختر رمزاً سرياً للولي (4 أرقام)');if(!p)return;S.pin=p.trim();save()}else if(prompt('رمز الولي؟')!==S.pin){alert('الرمز غير صحيح');return}parent()};
+function parent(){inPar=1;me=null;R(`<button class="back" data-a="who">‹ رجوع</button><h2>👨‍👩‍👧 لوحة الولي</h2>
+<h3>المستويات</h3>${S.levels.map(l=>`<div class="card"><b>${esc(l.name)}</b> · ${S.students.filter(s=>s.lv===l.id).length} تلميذ<div class="row" style="margin-top:6px"><button class="alt" data-a="rnl" data-v="${l.id}">✏️ إعادة تسمية</button><button class="alt" data-a="dll" data-v="${l.id}">🗑 حذف</button></div></div>`).join('')||'<p class="mute">أضف أول مستوى، مثل: الأولى إعدادي.</p>'}<button class="alt" data-a="addl" style="width:100%">＋ مستوى جديد</button>
+<h3>التلاميذ</h3>${S.students.map(u=>{const w=weak(u),av=u.h.length?(u.h.reduce((a,x)=>a+x.g,0)/u.h.length).toFixed(1):'—',pend=S.hw.filter(h=>(!h.lv||h.lv===u.lv)&&!h.done[u.id]).length;return`<div class="card"><b>${u.av} ${esc(u.name)}</b> · ${esc(lvn(u.lv))} · ⭐ ${u.stars}<br>معدل الامتحانات: ${av}/20 · واجبات متبقية: ${pend}${chart(u)}${w.length?`<p class="mute">يحتاج دعماً في: <b>${w.map(k=>SK[k]).join('، ')}</b></p>`:''}<div class="row"><button class="alt" data-a="est" data-v="${u.id}">✏️ تعديل</button><button class="alt" data-a="del" data-v="${u.id}">🗑 حذف</button></div></div>`}).join('')}<button class="alt" data-a="addst" style="width:100%">＋ إضافة تلميذ</button>
+<h3>المحتوى والأدوات</h3><div class="grid"><button class="tile" data-a="phw"><span class="em">📓</span><span>دفتر الواجبات<small>أضف واجبات الأساتذة</small></span></button><button class="tile" data-a="ped"><span class="em">🛠️</span><span>محرّر الدروس<small>أضف درساً بنفسك</small></span></button><button class="alt" data-a="imp">⬇️ استيراد حزمة دروس</button><button class="alt" data-a="exp">💾 نسخة احتياطية</button><button class="alt" data-a="rst">♻️ استعادة نسخة</button></div><div id="bx"></div>`)}
+A.parent=parent;
+A.addl=()=>{const n=prompt('اسم المستوى؟');if(n&&n.trim()){S.levels.push({id:'l'+Date.now(),name:n.trim()});save();parent()}};
+A.rnl=id=>{const l=S.levels.find(x=>x.id===id),n=prompt('الاسم الجديد؟',l.name);if(n&&n.trim()){l.name=n.trim();save();parent()}};
+A.dll=id=>{if(confirm('حذف المستوى؟ يبقى التلاميذ بدون مستوى.')){S.levels=S.levels.filter(x=>x.id!==id);S.students.forEach(x=>{if(x.lv===id)x.lv=''});save();parent()}};
+A.est=id=>{const u=S.students.find(x=>x.id===id);R(`<button class="back" data-a="${inPar?'parent':'who'}">‹ رجوع</button><h2>✏️ بيانات التلميذ</h2><label>الاسم</label><input id="en" value="${esc(u.name)}"><label>المستوى</label>${lvSel('el')}<label>الصورة الرمزية</label><select id="ea">${AV.map(a=>`<option ${a===u.av?'selected':''}>${a}</option>`).join('')}</select><label>الرمز السري (فارغ = بدون رمز)</label><input id="ep" inputmode="numeric" value="${esc(u.pin)}"><button data-a="sst" data-v="${id}" style="width:100%;margin-top:8px">حفظ</button>`);g('el').value=u.lv||''};
+A.sst=id=>{const u=S.students.find(x=>x.id===id),n=g('en').value.trim();if(!n){g('en').focus();return}u.name=n;u.lv=g('el').value;u.av=g('ea').value;u.pin=g('ep').value.trim();save();inPar?parent():who()};
+A.del=id=>{if(confirm('حذف التلميذ ونتائجه؟')){S.students=S.students.filter(x=>x.id!==id);save();parent()}};
+/* واجبات الولي */
+A.phw=()=>R(`<button class="back" data-a="parent">‹ رجوع</button><h2>📓 دفتر الواجبات</h2><div class="card"><label>المادة</label>${sbSel('hs')}<label>المستوى</label>${lvSel('hl',1)}<label>الواجب</label><textarea id="ht" rows="3" placeholder="مثال: تمارين 3 و4 ص 25"></textarea><label>موعد التسليم</label><input id="hd" type="date"><button data-a="shw" style="width:100%">إضافة</button></div>${S.hw.map(h=>`<div class="card"><b>${subE(h.sid)} ${esc(h.t)}</b><br><span class="mute">${h.lv?esc(lvn(h.lv)):'كل المستويات'} · ${h.due||'بدون موعد'} · أنجزه ${Object.keys(h.done).length}/${S.students.filter(x=>!h.lv||x.lv===h.lv).length}</span><br><button class="alt" data-a="dhw" data-v="${h.id}" style="margin-top:6px">🗑</button></div>`).join('')}`);
+A.shw=()=>{const t=g('ht').value.trim();if(!t){g('ht').focus();return}S.hw.push({id:'h'+Date.now(),sid:g('hs').value,lv:g('hl').value,t,due:g('hd').value,done:{}});save();A.phw()};
+A.dhw=id=>{S.hw=S.hw.filter(h=>h.id!==id);save();A.phw()};
+/* محرّر الدروس */
+A.ped=()=>R(`<button class="back" data-a="parent">‹ رجوع</button><h2>🛠️ محرّر الدروس</h2><button data-a="led" style="width:100%">＋ درس جديد</button>${S.mine.map(m=>`<div class="card fr" dir="auto"><b>${esc(m.title)}</b><br><span class="mute">${subE(m.sid)} · ${m.lv?esc(lvn(m.lv)):'كل المستويات'} · ${m.q.length} سؤال</span><div class="row" style="margin-top:6px"><button class="alt" data-a="led" data-v="${m.id}">✏️ تعديل</button><button class="alt" data-a="dlm" data-v="${m.id}">🗑</button></div></div>`).join('')}`);
+A.led=id=>{const m=S.mine.find(x=>x.id===id)||{title:'',summary:[],vocab:[],q:[],ex:{t:'',sol:[]},life:{x:[]},sid:'svt',lv:''};
+R(`<button class="back" data-a="ped">‹ رجوع</button><h2>${id?'تعديل الدرس':'درس جديد'}</h2><label>المادة</label>${sbSel('ls')}<label>المستوى</label>${lvSel('ll',1)}
+<label>العنوان (فرنسي مع العربي بين قوسين)</label><input id="lt" class="fr" dir="auto" value="${esc(m.title)}">
+<label>الملخص (افصل الفقرات بسطر فارغ)</label><textarea id="lm" rows="6" class="fr" dir="auto">${esc(m.summary.join('\n\n'))}</textarea>
+<label>المصطلحات (سطر لكل مصطلح: فرنسي = عربي)</label><textarea id="lv" rows="4" class="fr" dir="auto">${esc(m.vocab.map(v=>v[0]+' = '+v[1]).join('\n'))}</textarea>
+<label>الأسئلة (سطر لكل سؤال): السؤال | الصحيح | خطأ | خطأ | خطأ | المهارة</label><textarea id="lq" rows="6" class="fr" dir="auto">${esc(m.q.map(q=>[q.q,q.o[q.a],...q.o.filter((_,i)=>i!==q.a),SKR[q.s]].join(' | ')).join('\n'))}</textarea><p class="mute">المهارة حرف اختياري في آخر السطر: v مصطلحات · p بروتوكول · i تأويل · r استدلال</p>
+<label>نص التمرين</label><textarea id="le" rows="3" class="fr" dir="auto">${esc(m.ex.t)}</textarea>
+<label>حلّ التمرين (سطر لكل خطوة)</label><textarea id="lo" rows="3" class="fr" dir="auto">${esc(m.ex.sol.join('\n'))}</textarea>
+<label>في حياتك اليومية (فقرات بسطر فارغ)</label><textarea id="lf" rows="3">${esc((m.life.x||[]).join('\n\n'))}</textarea>
+<button data-a="slm" data-v="${id||''}" style="width:100%;margin-top:8px">حفظ الدرس</button>`);g('ls').value=m.sid;g('ll').value=m.lv||''};
+A.slm=id=>{const sp=k=>g(k).value.split('\n').map(x=>x.trim()).filter(Boolean),t=g('lt').value.trim();if(!t){g('lt').focus();return}
+const q=[];sp('lq').forEach(r=>{const p=r.split('|').map(x=>x.trim()).filter(Boolean);let k='interp';if(p.length>2&&SKC[p[p.length-1].toLowerCase()])k=SKC[p.pop().toLowerCase()];if(p.length>=3){const o=shuf(p.slice(1));q.push({q:p[0],o,a:o.indexOf(p[1]),s:k,w:'الجواب الصحيح: '+p[1]})}});
+const m={id:id||'m'+Date.now(),sid:g('ls').value,lv:g('ll').value,title:t,summary:g('lm').value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),vocab:sp('lv').map(r=>r.split('=').map(x=>x.trim())).filter(v=>v[1]).map(v=>[v[0],v.slice(1).join('=')]),q,ex:{t:g('le').value.trim(),sol:sp('lo')},life:{t:'💡 في حياتك اليومية',x:g('lf').value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),ch:''}};
+S.mine=id?S.mine.map(x=>x.id===id?m:x):[...S.mine,m];save();A.ped()};
+A.dlm=id=>{if(confirm('حذف الدرس؟')){S.mine=S.mine.filter(x=>x.id!==id);save();A.ped()}};
+/* استيراد ونسخ احتياطي */
+A.imp=()=>{g('bx').innerHTML=`<label>المستوى المستهدف</label>${lvSel('il',1)}<textarea id="tx" rows="6" placeholder="الصق هنا حزمة الدروس (JSON) التي أعدّها لك Claude"></textarea><button data-a="doimp" style="width:100%">استيراد</button>`};
+A.doimp=()=>{try{const p=JSON.parse(g('tx').value);(p.subjects||[p]).forEach(x=>{if(!x.id||!Array.isArray(x.lessons))throw 0;S.packs.push({...x,lv:g('il').value})});save();alert('تم الاستيراد');parent()}catch(e){alert('الحزمة غير صالحة')}};
+A.exp=()=>{g('bx').innerHTML=`<p class="mute">انسخ هذا النص واحفظه في مكان آمن:</p><textarea id="tx" rows="6" readonly>${esc(JSON.stringify(S))}</textarea>`;g('tx').select()};
+A.rst=()=>{g('bx').innerHTML=`<textarea id="tx" rows="6" placeholder="الصق النسخة الاحتياطية"></textarea><button data-a="dorst" style="width:100%">استعادة</button>`};
+A.dorst=()=>{try{const p=JSON.parse(g('tx').value);if(!p.students)throw 0;S=p;S.levels=S.levels||[];S.hw=S.hw||[];S.mine=S.mine||[];save();alert('تمت الاستعادة');parent()}catch(e){alert('النسخة غير صالحة')}};
+addEventListener('popstate',()=>{pushed=0;const b=$.querySelector('.back');if(b){b.click();pp()}});
+
+who();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
